@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+/* `dark:` sigue al botón de la app (clase .dark en <html>), no al sistema. */
+@custom-variant dark (&:is(.dark, .dark *));
+
+/* Para cambiar la identidad de un proyecto alcanza con tocar estos colores. */
+:root {
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.24 0.02 260);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.955 0.005 260);
+  --muted-foreground: oklch(0.5 0.02 260);
+  --border: oklch(0.89 0.008 260);
+  --primary: oklch(0.5 0.17 264);
+  --primary-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.53 0.2 25);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.18 0.01 260);
+  --foreground: oklch(0.95 0.005 260);
+  --card: oklch(0.225 0.012 260);
+  --muted: oklch(0.28 0.012 260);
+  --muted-foreground: oklch(0.72 0.015 260);
+  --border: oklch(0.34 0.012 260);
+  --primary: oklch(0.76 0.11 264);
+  --primary-foreground: oklch(0.2 0.03 264);
+  --destructive: oklch(0.74 0.15 22);
+}
+
+@theme inline {
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply min-h-dvh bg-background text-foreground antialiased;
+  }
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
